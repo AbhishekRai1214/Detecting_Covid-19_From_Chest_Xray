@@ -6,7 +6,8 @@ import random
 
 from sklearn.model_selection import train_test_split
 
-LABELS = ("non_covid", "covid")
+from .spec import LABELS
+
 CATEGORIES = {"Normal": 0, "Lung_Opacity": 0, "Viral Pneumonia": 0, "COVID": 1}
 IMAGE_SUFFIXES = {".jpeg", ".jpg", ".png"}
 
