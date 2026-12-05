@@ -30,4 +30,6 @@ The model missed 21 of 187 COVID-labeled test images and returned COVID for 54 n
 
 This is a retrospective image-level benchmark. Byte-identical files were removed. Patient-level overlap and source differences remain possible, and the model has no clinical or external-site validation. The reported accuracy applies to this test set.
 
+In the browser demo, the model assigned a 95.3% COVID score to the 2017 reference radiograph. This false positive illustrates why a high score on an image from another source can be misleading. [Reference image with date](https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg)
+
 [Dataset and publications](https://www.kaggle.com/datasets/tawsifurrahman/covid19-radiography-database)

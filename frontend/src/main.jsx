@@ -20,7 +20,7 @@ async function responseJson(response) {
   return response.json()
 }
 
-function Prediction({ result, modelName }) {
+function Prediction({ result, modelName, isReference }) {
   return (
     <div className="prediction" aria-live="polite">
       <div className="prediction-header">
@@ -39,6 +39,7 @@ function Prediction({ result, modelName }) {
         ))}
       </div>
       <p>{modelName} · {result.input_size} × {result.input_size} pixels. Scores are uncalibrated.</p>
+      {isReference && <p>The reference image was taken in 2017, before the COVID-19 pandemic. A high COVID score on this image is a model error.</p>}
     </div>
   )
 }
@@ -48,6 +49,7 @@ function App() {
   const [modelId, setModelId] = useState('')
   const [connectionError, setConnectionError] = useState('')
   const [file, setFile] = useState(null)
+  const referenceFile = useRef(null)
   const [preview, setPreview] = useState('')
   const [dragging, setDragging] = useState(false)
   const [busy, setBusy] = useState('')
@@ -105,7 +107,9 @@ function App() {
       const response = await fetch(sampleUrl)
       if (!response.ok) throw new Error('The reference radiograph is unavailable.')
       const image = await response.blob()
-      selectFile(new File([image], 'sample-xray.jpg', { type: 'image/jpeg' }))
+      const sample = new File([image], 'sample-xray.jpg', { type: 'image/jpeg' })
+      referenceFile.current = sample
+      selectFile(sample)
     } catch (issue) {
       setError(issue.message)
     } finally {
@@ -215,7 +219,7 @@ function App() {
             <button type="submit" className="run-button" disabled={!file || !selectedModel?.ready || Boolean(busy)}>
               <span>{busy === 'prediction' ? 'Running prediction…' : 'Classify image'}</span><ArrowRight size={19} />
             </button>
-            {result && <Prediction result={result} modelName={selectedModel?.name} />}
+            {result && <Prediction result={result} modelName={selectedModel?.name} isReference={file === referenceFile.current} />}
             {!result && <p className="upload-note">Use de-identified images. The app keeps no upload history.</p>}
           </form>
         </section>
